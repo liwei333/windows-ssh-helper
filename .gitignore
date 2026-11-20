@@ -1,0 +1,10 @@
+# Machine-specific runtime state and rollback data
+/logs/
+/docs/baseline.txt
+/config/baseline.json
+*.log
+*.lnk
+*.tmp
+.DS_Store
+Thumbs.db
+Desktop.ini
