@@ -4,7 +4,7 @@ Windows 本机 SSH 状态查看工具：读取局域网地址、sshd 服务、�
 
 ## 下载安装（推荐）
 
-1. 登录有权限访问此私有仓库的 GitHub 账号，打开 [Releases](https://github.com/liwei333/windows-ssh-helper/releases/latest)。
+1. 打开公开的 [Releases 下载页](https://github.com/liwei333/windows-ssh-helper/releases/latest)，无需登录 GitHub。
 2. 下载附件 **SSH-Helper-v1.1.0-windows.zip**，在资源管理器中右键选择“全部解压”。不要直接在压缩包里运行。
 3. 打开解压后的 `SSH-Helper` 文件夹，双击 **Install.cmd**，批准 Windows 的 UAC 提示。
 4. 安装结束后双击桌面的“SSH 连接助手”。
