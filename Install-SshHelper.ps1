@@ -4,6 +4,8 @@
 param(
     [string]$SourceRoot = $PSScriptRoot,
     [string]$InstallRoot = '',
+    [ValidateNotNullOrEmpty()][string]$DeviceName = [Environment]::MachineName,
+    [ValidateNotNullOrEmpty()][string]$SshUser = [Environment]::UserName,
     [switch]$SkipServiceConfig,
     [switch]$SkipShortcut,
     [switch]$NoElevate
@@ -20,6 +22,9 @@ if (-not $InstallRoot) {
     $InstallRoot = Join-Path $env:USERPROFILE 'Tools\SSH-Helper'
 }
 $dest = [System.IO.Path]::GetFullPath($InstallRoot)
+if ($source.TrimEnd('\') -ieq $dest.TrimEnd('\')) {
+    throw '请从下载后解压的目录运行安装，不要从已安装的 Tools\SSH-Helper 目录运行。'
+}
 
 function Test-IsAdmin {
     $id = [Security.Principal.WindowsIdentity]::GetCurrent()
@@ -47,7 +52,9 @@ if (-not (Test-IsAdmin) -and -not $NoElevate) {
         '-ExecutionPolicy', 'Bypass',
         '-File', ('"' + $self + '"'),
         '-SourceRoot', ('"' + $source + '"'),
-        '-InstallRoot', ('"' + $dest + '"')
+        '-InstallRoot', ('"' + $dest + '"'),
+        '-DeviceName', ('"' + $DeviceName + '"'),
+        '-SshUser', ('"' + $SshUser + '"')
     )
     if ($SkipServiceConfig) { $childArgs += '-SkipServiceConfig' }
     if ($SkipShortcut) { $childArgs += '-SkipShortcut' }
@@ -97,8 +104,12 @@ Copy-Item -LiteralPath (Join-Path $source 'Authorize-Client.ps1') -Destination (
 
 $settingsPath = Join-Path $dest 'config\settings.json'
 if (-not (Test-Path -LiteralPath $settingsPath)) {
-    Copy-Item -LiteralPath (Join-Path $source 'config\settings.json') -Destination $settingsPath -Force
-    Write-Log '已写入默认配置文件 config\settings.json（保留已有配置不被覆盖）。'
+    $templatePath = Join-Path $source 'config\settings.json'
+    $initialSettings = [System.IO.File]::ReadAllText($templatePath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+    $initialSettings | Add-Member -NotePropertyName 'deviceName' -NotePropertyValue $DeviceName -Force
+    $initialSettings | Add-Member -NotePropertyName 'sshUser' -NotePropertyValue $SshUser -Force
+    Set-FileContent -Path $settingsPath -Content ($initialSettings | ConvertTo-Json -Depth 8) -Bom $false
+    Write-Log '已为当前电脑生成 config\settings.json（保留已有配置不被覆盖）。'
 } else {
     Write-Log '配置文件已存在，保留现有设置（不覆盖用户修改）。'
 }

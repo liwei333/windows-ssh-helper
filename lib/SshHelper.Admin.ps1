@@ -201,7 +201,7 @@ function Test-ClientIpv4 {
     param([string]$Ip)
     if ([string]::IsNullOrWhiteSpace($Ip)) { return '请输入客户端 IPv4 地址。' }
     $t = $Ip.Trim()
-    if ($t -notmatch '^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$') { return '格式不正确，请输入形如 192.168.96.31 的 IPv4 地址。' }
+    if ($t -notmatch '^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$') { return '格式不正确，请输入形如 192.168.1.100 的 IPv4 地址。' }
     $parsed = $null
     if (-not [System.Net.IPAddress]::TryParse($t, [ref]$parsed)) { return '不是有效的 IPv4 地址。' }
     $b = $parsed.GetAddressBytes()

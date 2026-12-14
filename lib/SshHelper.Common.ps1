@@ -11,15 +11,15 @@ function Get-HelperRoot { return $script:HelperRoot }
 function Get-HelperSettings {
     $path = Join-Path (Get-HelperRoot) 'config\settings.json'
     $defaults = [ordered]@{
-        deviceName              = '小美1'
-        sshUser                 = 'liugang'
-        expectedEd25519Sha256   = 'SHA256:X9uat2WemxYfZajfeRPsDWm27EqEQYbb92EpUts57qA'
-        recordedIpv4            = '192.168.96.137'
+        deviceName              = [Environment]::MachineName
+        sshUser                 = [Environment]::UserName
+        expectedEd25519Sha256   = ''
+        recordedIpv4            = ''
         recordedIpv4Note        = '历史记录，仅作参考，程序每次动态读取'
         rulePrefix              = 'SshHelper-Allow-'
         ruleGroup               = 'SSH 连接助手'
         profile                 = 'Private,Public'
-        version                 = '1.0.0'
+        version                 = '1.1.0'
     }
     $result = [ordered]@{}
     foreach ($k in $defaults.Keys) { $result[$k] = $defaults[$k] }

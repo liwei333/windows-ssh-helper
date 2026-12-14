@@ -1,6 +1,6 @@
 ﻿# SSH 连接助手 - 便捷授权入口（可选，命令行方式）
 # 用法：右键「使用 PowerShell 运行」，或在终端中执行：
-#    powershell -ExecutionPolicy Bypass -File .\Authorize-Client.ps1 -ClientIp 192.168.96.31
+#    powershell -ExecutionPolicy Bypass -File .\Authorize-Client.ps1 -ClientIp 192.168.1.100
 
 param(
     [Parameter(Mandatory = $true)]

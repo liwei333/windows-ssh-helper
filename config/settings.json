@@ -1,11 +1,9 @@
-﻿{
-  "deviceName": "小美1",
-  "sshUser": "liugang",
-  "expectedEd25519Sha256": "SHA256:X9uat2WemxYfZajfeRPsDWm27EqEQYbb92EpUts57qA",
-  "recordedIpv4": "192.168.96.137",
-  "recordedIpv4Note": "历史记录，仅作参考；程序每次打开或刷新都会重新读取实际地址。",
+{
+  "expectedEd25519Sha256": "",
+  "recordedIpv4": "",
+  "recordedIpv4Note": "历史记录仅作参考；每次打开或刷新都会重新读取当前电脑的实际地址。",
   "rulePrefix": "SshHelper-Allow-",
   "ruleGroup": "SSH 连接助手",
   "profile": "Private,Public",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

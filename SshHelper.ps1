@@ -682,7 +682,7 @@ function Show-AuthorizeDialog {
         $btnConfirm.Text = '确认授权'
         $err = Test-ClientIpv4 -Ip $ip
         if ($err) {
-            $txtPreview.Text = '请先填写有效的客户端 IPv4 地址。' + "`r`n`r`n" + '格式示例：192.168.96.31'
+            $txtPreview.Text = '请先填写有效的客户端 IPv4 地址。' + "`r`n`r`n" + '格式示例：192.168.1.100'
             $btnConfirm.Enabled = $false
             $lblCheck.Text = $err
             $lblCheck.ForeColor = $script:ColorWarn
